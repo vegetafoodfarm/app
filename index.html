@@ -749,16 +749,20 @@ window.onload = async function() {
 
 async function preloadBackgroundData() {
   try {
-    // 1. Load default plant step first (most commonly used)
+    // 1. Always preload 'อนุบาล 1' first so Sowing trays filter out immediately
+    appCache.plantings['อนุบาล 1'] = await apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true);
+    initSowingTrays(); // Refresh Sowing grid silently as soon as data arrives
+
+    // 2. Load default plant step if different from 'อนุบาล 1'
     const defaultPlantStep = document.getElementById('plantStepSelect')?.value;
-    if (defaultPlantStep) {
+    if (defaultPlantStep && defaultPlantStep !== 'อนุบาล 1') {
       appCache.plantings[defaultPlantStep] = await apiRequest('getPendingPlantings', { step: defaultPlantStep }, true);
     }
 
-    // 2. Load unsprayed tanks next
+    // 3. Load unsprayed tanks next
     appCache.tanks = await apiRequest('getUnsprayedTanks', {}, true);
 
-    // 3. Load harvest list last
+    // 4. Load harvest list last
     appCache.plantings['เก็บเกี่ยว'] = await apiRequest('getPendingPlantings', { step: 'เก็บเกี่ยว' }, true);
   } catch (err) {
     console.warn('Background preload skipped:', err);
@@ -849,63 +853,117 @@ async function signIn() {
 
 
 async function loadInitialData() {
-setLoader(true);
-try {
-masterData = await apiRequest('getInitialData');
-initSowingTrays();
-// Dropdown ชนิดผัก
-const vegSel = document.getElementById('sowVegSelect');
-vegSel.innerHTML = '';
-masterData.vegetables.forEach(v => vegSel.innerHTML += `<option value="${v}">${v}</option>`);
+  setLoader(true);
+  try {
+    masterData = await apiRequest('getInitialData');
 
-// Dropdown ปุ๋ย
-const fertSel = document.getElementById('fertTypeSelect');
-fertSel.innerHTML = '';
-masterData.fertilizers.forEach(f => fertSel.innerHTML += `<option value="${f}">${f}</option>`);
+    // Dropdown ชนิดผัก
+    const vegSel = document.getElementById('sowVegSelect');
+    vegSel.innerHTML = '';
+    masterData.vegetables.forEach(v => vegSel.innerHTML += `<option value="${v}">${v}</option>`);
 
-// Dropdown แปลงเติมปุ๋ย
-const fertBedSel = document.getElementById('fertBedSelect');
-fertBedSel.innerHTML = '';
-const allBeds = [...new Set([...masterData.nur1Beds, ...masterData.nur2Beds, ...masterData.plantBeds])];
-allBeds.forEach(b => fertBedSel.innerHTML += `<option value="${b}">${b}</option>`);
-} finally {
-setLoader(false);
+    // Dropdown ปุ๋ย
+    const fertSel = document.getElementById('fertTypeSelect');
+    fertSel.innerHTML = '';
+    masterData.fertilizers.forEach(f => fertSel.innerHTML += `<option value="${f}">${f}</option>`);
+
+    // Dropdown แปลงเติมปุ๋ย
+    const fertBedSel = document.getElementById('fertBedSelect');
+    fertBedSel.innerHTML = '';
+    const allBeds = [...new Set([...masterData.nur1Beds, ...masterData.nur2Beds, ...masterData.plantBeds])];
+    allBeds.forEach(b => fertBedSel.innerHTML += `<option value="${b}">${b}</option>`);
+
+    // Render empty grid immediately, then populate numbers as soon as 'อนุบาล 1' arrives
+    initSowingTrays();
+    appCache.plantings['อนุบาล 1'] = await apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true);
+    initSowingTrays();
+  } finally {
+    setLoader(false);
+  }
 }
-}
-
 
 // -------------------separator--------------------------//
 
 
 function initSowingTrays() {
-const grid = document.getElementById('sowTrayGrid');
-grid.innerHTML = '';
-selectedTrays = [];
-const trayList = masterData.trays.length > 0 ? masterData.trays : Array.from({length: 30}, (_, i) => String(i + 1));
-trayList.forEach(t => {
-const btn = document.createElement('div');
-btn.className = 'tray-btn';
-btn.innerText = t;
-btn.onclick = function() {
-if (btn.classList.contains('active')) {
-btn.classList.remove('active');
-selectedTrays = selectedTrays.filter(x => x !== t);
-} else {
-btn.classList.add('active');
-selectedTrays.push(t);
-}
-};
-grid.appendChild(btn);
-});
-}
+  const grid = document.getElementById('sowTrayGrid');
+  if (!grid) return;
 
+  grid.innerHTML = '';
+  selectedTrays = [];
+
+  const allTrays = (masterData.trays && masterData.trays.length > 0)
+    ? masterData.trays
+    : Array.from({ length: 30 }, (_, i) => String(i + 1));
+
+  // Wait until 'อนุบาล 1' data has been fetched at least once before showing numbers
+  if (!Array.isArray(appCache.plantings['อนุบาล 1'])) {
+    const skeletonFragment = document.createDocumentFragment();
+    allTrays.forEach(() => {
+      const slot = document.createElement('div');
+      slot.className = 'tray-btn';
+      slot.style.opacity = '0.35';
+      slot.style.pointerEvents = 'none';
+      slot.innerText = ''; // Empty until tray list is confirmed
+      skeletonFragment.appendChild(slot);
+    });
+    grid.appendChild(skeletonFragment);
+    return;
+  }
+
+  // Build a Set of occupied tray numbers from 'อนุบาล 1' (startCol = 0)
+  const occupiedTrays = new Set(
+    appCache.plantings['อนุบาล 1'].map(item => String(item.trayOrBed).trim())
+  );
+
+  // Keep only trays NOT present in 'อนุบาล 1'
+  const availableTrays = allTrays.filter(t => !occupiedTrays.has(String(t).trim()));
+
+  if (availableTrays.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: #888; padding: 10px;">ไม่มีถาดว่าง (ทุกถาดอยู่ในอนุบาล 1)</div>';
+    return;
+  }
+
+  const fragment = document.createDocumentFragment();
+  availableTrays.forEach(t => {
+    const btn = document.createElement('div');
+    btn.className = 'tray-btn';
+    btn.innerText = t;
+    btn.onclick = function () {
+      if (btn.classList.contains('active')) {
+        btn.classList.remove('active');
+        selectedTrays = selectedTrays.filter(x => x !== t);
+      } else {
+        btn.classList.add('active');
+        selectedTrays.push(t);
+      }
+    };
+    fragment.appendChild(btn);
+  });
+  grid.appendChild(fragment);
+}
 // -------------------separator--------------------------//
 
-function openForm(formId) {
-showScreen(formId);
-if (formId === 'pagePlant') onPlantStepChanged();
-if (formId === 'pageSpray') loadSprayTanks();
-if (formId === 'pageHarvest') loadHarvestList();
+async function openForm(formId) {
+  showScreen(formId);
+
+  if (formId === 'pageSowing') {
+    initSowingTrays(); // Instant render from current cache
+    // Quietly sync latest 'อนุบาล 1' state in background
+    apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true)
+      .then(freshItems => {
+        appCache.plantings['อนุบาล 1'] = freshItems;
+        // Only re-render if the user hasn't started tapping trays yet
+        if (selectedTrays.length === 0) {
+          initSowingTrays();
+        }
+      })
+      .catch(err => console.warn(err));
+  }
+
+  if (formId === 'pagePlant') onPlantStepChanged();
+  if (formId === 'pageSpray') loadSprayTanks();
+  if (formId === 'pageHarvest') loadHarvestList();
 }
 
 // -------------------separator--------------------------//
@@ -919,21 +977,39 @@ async function submitSowing() {
   }
   setLoader(true);
   try {
+    const veg = document.getElementById('sowVegSelect').value;
+    const traysToSave = [...selectedTrays];
+
     const res = await apiRequest('saveSowing', {
       user: currentUser.name,
-      vegetable: document.getElementById('sowVegSelect').value,
-      trays: selectedTrays,
+      vegetable: veg,
+      trays: traysToSave,
       note: document.getElementById('sowNote').value
     });
 
-    // Clear 'อนุบาล 1' cache so newly sown trays show up when switching to the Plant page
-    delete appCache.plantings['อนุบาล 1'];
+    // Optimistically add newly sown trays to 'อนุบาล 1' cache immediately
+    if (!appCache.plantings['อนุบาล 1']) {
+      appCache.plantings['อนุบาล 1'] = [];
+    }
+    traysToSave.forEach(trayNum => {
+      appCache.plantings['อนุบาล 1'].push({
+        refId: 'pending',
+        trayOrBed: String(trayNum),
+        veg: veg,
+        age: 0
+      });
+    });
 
-    // Clear note & unselect all tray buttons on the same page
+    // Clear note & re-render grid immediately (occupied trays vanish instantly)
     document.getElementById('sowNote').value = '';
     initSowingTrays();
 
     alert(`บันทึกเพาะเมล็ดสำเร็จ (${res.count} ถาด)`);
+
+    // Quietly fetch real refIds from server in the background for the Plant page
+    apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true)
+      .then(fresh => { appCache.plantings['อนุบาล 1'] = fresh; })
+      .catch(() => {});
   } finally {
     setLoader(false);
   }
