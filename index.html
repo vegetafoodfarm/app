@@ -35,11 +35,11 @@ color: white;
 padding: 6px 8px;
 display: flex;
 justify-content: space-between;
-align-items: center;
+align-items: flex-end; /* pushes children to the bottom of the header */
 }
 .app-header .brand {
 display: flex;
-align-items: center;
+align-items: flex-end;
 gap: 2px;
 font-size: 0.9rem;
 font-weight: 600;
@@ -397,6 +397,7 @@ animation: spin 0.8s linear infinite;
 <!-- Top Global Header -->
 <div class="app-header">
   <div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
+
 <div class="user-badge">
 
 
