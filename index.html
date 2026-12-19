@@ -27,31 +27,35 @@ flex-direction: column;
 }
 
 
-
 /* Top Green App Header */
 .app-header {
-background: #087f43;
-color: white;
-padding: 6px 8px;
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
-}
-.app-header .brand {
-display: flex;
-align-items: flex-start;
-gap: 2px;
-font-size: 0.9rem;
-font-weight: 600;
-padding-top: 2px; /* optional fine-tuning */
+  background: #087f43;
+  color: white;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
+.app-header .header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.app-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
 
 .app-header .user-badge {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end; /* keeps both lines aligned to the right */
-  gap: 2px;
+  justify-content: flex-end;
+  width: 100%;
   font-size: 0.9rem;
 }
 
@@ -60,6 +64,11 @@ padding-top: 2px; /* optional fine-tuning */
   align-items: center;
   gap: 4px;
 }
+
+
+
+
+
 
 
 
@@ -395,27 +404,30 @@ animation: spin 0.8s linear infinite;
 
 <div class="app-phone">
 
+
+
+
 <!-- Top Global Header -->
 <div class="app-header">
- 
- <!-- Top Row: Title on Left, Lang Button on Right -->
-    <div class="flex justify-between items-center w-full mb-2">
-<div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
-
+  <!-- Top Row: Title on Left, Lang Button on Right -->
+  <div class="header-top-row">
+    <div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
+    <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
   </div>
 
-  <!-- Second Row: User Badge -->
-<div class="user-badge">
-
-
-  <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
- <div class="user-row" >
-   <span id="txtUserName">User</span>
-    <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
+  <!-- Second Row: User Badge aligned Right -->
+  <div class="user-badge">
+    <div class="user-row">
+      <span id="txtUserName">User</span>
+      <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
+    </div>
+  </div>
 </div>
 
-</div>
-</div>
+
+
+
+
 
 <!-- 0. SIGN IN PAGE -->
   <div id="pageSignIn" class="max-w-md mx-auto m-6 p-10 bg-white rounded-2xl shadow-lg" style="padding: 10px">
