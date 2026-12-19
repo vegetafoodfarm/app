@@ -35,14 +35,15 @@ color: white;
 padding: 6px 8px;
 display: flex;
 justify-content: space-between;
-align-items: flex-end; /* pushes children to the bottom of the header */
+align-items: flex-start;
 }
 .app-header .brand {
 display: flex;
-align-items: flex-end;
+align-items: flex-start;
 gap: 2px;
 font-size: 0.9rem;
 font-weight: 600;
+padding-top: 2px; /* optional fine-tuning */
 }
 
 
@@ -401,13 +402,12 @@ animation: spin 0.8s linear infinite;
 <div class="user-badge">
 
 
+  <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
+
   <div class="user-row">
     <span id="txtUserName">User</span>
     <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
   </div>
-
-
-  <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
 
 
 
