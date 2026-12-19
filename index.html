@@ -397,20 +397,22 @@ animation: spin 0.8s linear infinite;
 
 <!-- Top Global Header -->
 <div class="app-header">
-  <div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
+ 
+ <!-- Top Row: Title on Left, Lang Button on Right -->
+    <div class="flex justify-between items-center w-full mb-2">
+<div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
 
+  </div>
+
+  <!-- Second Row: User Badge -->
 <div class="user-badge">
 
 
   <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
-
-  <div class="user-row">
-    <span id="txtUserName">User</span>
+ <div class="user-row" >
+   <span id="txtUserName">User</span>
     <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
-  </div>
-
-
-
+</div>
 
 </div>
 </div>
