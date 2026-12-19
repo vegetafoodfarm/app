@@ -343,7 +343,7 @@ animation: spin 0.8s linear infinite;
 
 /* ย่อช่องกรอกน้ำหนักให้แคบและเตี้ยลง */
   .harvest-weight-input {
-    width: 54px;
+    width: 50px;
     padding: 2px 3px;
     text-align: center;
     border: 1px solid #d1d5db;
@@ -383,7 +383,7 @@ animation: spin 0.8s linear infinite;
 <div class="app-header">
   <div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
   <div class="user-badge">
-    <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
+    <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">>မြန်မာ<</button>
     <span id="txtUserName">User</span>
     <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
   </div>
@@ -732,36 +732,33 @@ const I18N = {
     lblStaffSelect: 'ဝန်ထမ်းကုဒ်ရွေးပါ',
     lblStaffId: 'ဝန်ထမ်းကုဒ်',
     lblStaffName: 'ဝန်ထမ်းအမည်',
-    menuSow: 'เพาะ မျိုးစေ့ချ',
-    menuPlant: 'ปลูก စိုက်ပျိုး',
-    menuFert: 'เติมปุ๋ย မြေသြဇာထည့်',
-    menuSpray: 'พ่นปุ๋ย/ยา ဆေး/မြေသြဇာဖြန်း',
-    menuHarvest: 'เก็บเกี่ยว ရိတ်သိမ်း',
-    lblVegType: 'ชนิดผัก ဟင်းသီးဟင်းရွက်အမျိုးအစား',
-    lblTraySelect: 'เลขถาด ဗန်းနံပါတ် (ဗန်းများစွာရွေးနိုင်)',
-    lblNote: 'หมายเหตุ မှတ်ချက်',
+    menuSow: 'မျိုးစေ့ချ',
+    menuPlant: 'စိုက်ပျိုး',
+    menuFert: 'မြေသြဇာထည့်',
+    menuSpray: 'ဆေး/မြေသြဇာဖြန်း',
+    menuHarvest: 'ရိတ်သိမ်း',
+    lblVegType: 'ဟင်းသီးဟင်းရွက်အမျိုးအစား',
+    lblTraySelect: 'ဗန်းနံပါတ် (ဗန်းများစွာရွေးနိုင်)',
+    lblNote: 'မှတ်ချက်',
     phNote: 'ထပ်မံဖြည့်စွက်ရန်',
-    lblPlantStep: 'ขั้นตอนปลูก စိုက်ပျိုးအဆင့်',
-    lblMoveFrom: 'ย้ายมาจาก ပြောင်းရွှေ့လာသည့်နေရာ',
-    lblBedCount: 'ลงแปลง / จำนวน စိုက်ခင်း / အရေအတွက် (ပင်)',
+    lblPlantStep: 'စိုက်ပျိုးအဆင့်',
+    lblMoveFrom: 'ပြောင်းရွှေ့လာသည့်နေရာ',
+    lblBedCount: 'စိုက်ခင်း / အရေအတွက် (ပင်)',
     btnAddBed: '+ စိုက်ခင်းထပ်ထည့်ရန်',
-    lblBedName: 'ชื่อแปลง စိုက်ခင်းအမည်',
-    lblFertType: 'ชนิดปุ๋ย မြေသြဇာအမျိုးအစား',
-    lblEcBefore: 'ค่าปุ๋ย-ก่อนเติม EC (မထည့်မီ)',
-    lblWaterBefore: 'ระดับน้ำ-ก่อนเติม ရေအဆင့် (မထည့်မီ)',
-    lblFertAmount: 'ปริมาณที่เติม ထည့်သည့်ပမာဏ',
-   
-
-
- lblPh: 'ค่า pH တန်ဖိုး',
-    lblEcAfter: 'ค่าปุ๋ย-หลังเติม EC(ထည့်ပြီး)',
-    lblWaterAfter: 'ระดับน้ำ-หลังเติม ရေအဆင့် (ထည့်ပြီး)',
-    lblTankNo: 'เลขถัง ပုံးနံပါတ် (ဖြန်းရန်ကျန်)',
-    lblSprayHouse: 'โรงที่พ่น ဖြန်းမည့်ရုံ (ရုံများစွာရွေးနိုင်)',
-    lblSprayBed: 'แปลงที่พ่น ဖြန်းမည့်စိုက်ခင်း (များစွာရွေးနိုင်)',
-    lblHarvestList: 'รายการรอเก็บเกี่ยว ရိတ်သိမ်းရန်စာရင်း',
+    lblBedName: 'စိုက်ခင်းအမည်',
+    lblFertType: 'မြေသြဇာအမျိုးအစား',
+    lblEcBefore: 'EC (မထည့်မီ)',
+    lblWaterBefore: 'ရေအဆင့် (မထည့်မီ)',
+    lblFertAmount: 'ထည့်သည့်ပမာဏ',
+    lblPh: 'pH တန်ဖိုး',
+    lblEcAfter: 'EC (ထည့်ပြီး)',
+    lblWaterAfter: 'ရေအဆင့် (ထည့်ပြီး)',
+    lblTankNo: 'ပုံးနံပါတ် (ဖြန်းရန်ကျန်)',
+    lblSprayHouse: 'ဖြန်းမည့်ရုံ (ရုံများစွာရွေးနိုင်)',
+    lblSprayBed: 'ဖြန်းမည့်စိုက်ခင်း (များစွာရွေးနိုင်)',
+    lblHarvestList: 'ရိတ်သိမ်းရန်စာရင်း',
     thSelect: 'ရွေး',
-    thId: 'ID',
+    thId: 'ကုဒ်',
     thBed: 'စိုက်ခင်း',
     thVeg: 'အမျိုးအစား',
     thAge: 'သက်တမ်း',
