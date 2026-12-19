@@ -8,6 +8,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
+
 body { background-color: #e5e5e5; display: flex; justify-content: center; padding: 10px; }
 
 
@@ -342,7 +343,7 @@ animation: spin 0.8s linear infinite;
 
 /* ย่อช่องกรอกน้ำหนักให้แคบและเตี้ยลง */
   .harvest-weight-input {
-    width: 44px;
+    width: 54px;
     padding: 2px 3px;
     text-align: center;
     border: 1px solid #d1d5db;
@@ -356,7 +357,16 @@ animation: spin 0.8s linear infinite;
   }
 
 
-
+.btn-lang-switch {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  margin-right: 4px;
+}
 
 
 </style>
@@ -371,11 +381,12 @@ animation: spin 0.8s linear infinite;
 
 <!-- Top Global Header -->
 <div class="app-header">
-<div class="brand">🌱 เขาเขียวฟาร์มผัก</div>
-<div class="user-badge">
-<span id="txtUserName">User</span>
-<button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
-</div>
+  <div class="brand" data-i18n="appTitle">🌱 เขาเขียวฟาร์มผัก</div>
+  <div class="user-badge">
+    <button class="btn-lang-switch" id="btnLang" onclick="toggleLanguage()">မြန်မာ</button>
+    <span id="txtUserName">User</span>
+    <button class="btn-exit" onclick="handleLogout()" title="ออกจากระบบ">↩</button>
+  </div>
 </div>
 
 <!-- 0. SIGN IN PAGE -->
@@ -406,12 +417,12 @@ animation: spin 0.8s linear infinite;
 </div>
 
 <!-- 1. MAIN MENU -->
-<div id="pageMenu" style="display: none; height:10px;" class="menu-container">
+<div id="pageMenu" style="display: none;" class="menu-container">
 
 <div class="menu-button-card" style="border: 2px solid #e84393;" onclick="openForm('pageSowing')">
 <div class="info">
 <div class="icon-circle" style="background: #e84393; border-radius: 8px;"> 🫘 </div>
-<span>เพาะ</span>
+<span data-i18n="menuSow">เพาะ</span>
 </div>
 <span style="color: #e84393;">➔</span>
 </div>
@@ -419,7 +430,7 @@ animation: spin 0.8s linear infinite;
 <div class="menu-button-card" style="border: 2px solid #00b060;" onclick="openForm('pagePlant')">
 <div class="info">
 <div class="icon-circle" style="background: #00b060;border-radius: 8px;">🌱</div>
-<span>ปลูก</span>
+<span data-i18n="menuPlant">ปลูก</span>
 </div>
 <span style="color: #00b060;">➔</span>
 </div>
@@ -427,7 +438,7 @@ animation: spin 0.8s linear infinite;
 <div class="menu-button-card"  style="border: 2px solid #2979ff;" onclick="openForm('pageFert')">
 <div class="info">
 <div class="icon-circle" style="background: #2979ff;border-radius: 8px;">🧪</div>
-<span>เติมปุ๋ย</span>
+<span data-i18n="menuFert">เติมปุ๋ย</span>
 </div>
 <span style="color: #2979ff;">➔</span>
 </div>
@@ -435,15 +446,15 @@ animation: spin 0.8s linear infinite;
 <div class="menu-button-card" style="border: 2px solid #f39c12;" onclick="openForm('pageSpray')">
 <div class="info">
 <div class="icon-circle" style="background: #f39c12;border-radius: 8px;">🚿</div>
-<span>พ่นปุ๋ย/ยา</span>
+<span data-i18n="menuSpray">พ่นปุ๋ย/ยา</span>
 </div>
-<spanstyle="color: #f39c12;">➔</span>
+<span style="color: #f39c12;">➔</span>
 </div>
 
 <div class="menu-button-card" style="border: 2px solid #e74c3c;" onclick="openForm('pageHarvest')">
 <div class="info">
 <div class="icon-circle" style="background: #e74c3c;border-radius: 8px;">🧺</div>
-<span>เก็บเกี่ยว</span>
+<span data-i18n="menuHarvest">เก็บเกี่ยว</span>
 </div>
 <span style="color: #e74c3c;">➔</span>
 </div>
@@ -452,122 +463,122 @@ animation: spin 0.8s linear infinite;
 <!-- 2. FORM: เพาะ (Sowing) -->
 <div id="pageSowing" style="display: none; flex: 1; flex-direction: column;">
 <div class="sub-header theme-sow">
-<div class="title-group">🫘 เพาะ</div>
+<div class="title-group">🫘 <span data-i18n="menuSow">เพาะ</span></div>
 <div class="clock live-clock">--:--:--</div>
-<button class="btn-close-banner" onclick="backToMenu()">✕ ปิด</button>
+<button class="btn-close-banner" onclick="backToMenu()" data-i18n="btnClose">✕ ปิด</button>
 </div>
 <div class="form-body">
 <div class="field-group">
-<label class="field-label">ชนิดผัก</label>
+<label class="field-label" data-i18n="lblVegType">ชนิดผัก</label>
 <select id="sowVegSelect"></select>
 </div>
 <div class="field-group">
-<label class="field-label">เลขถาด (เลือกได้หลายถาด)</label>
+<label class="field-label" data-i18n="lblTraySelect">เลขถาด (เลือกได้หลายถาด)</label>
 <div class="tray-selector-grid" id="sowTrayGrid"></div>
 </div>
 <div class="field-group">
-<label class="field-label">หมายเหตุ</label>
-<textarea id="sowNote" rows="3" placeholder="ระบุเพิ่มเติม"></textarea>
+<label class="field-label" data-i18n="lblNote">หมายเหตุ</label>
+<textarea id="sowNote" rows="3" data-i18n-ph="phNote" placeholder="ระบุเพิ่มเติม"></textarea>
 </div>
-<button class="btn-submit-action" onclick="submitSowing()">บันทึก</button>
+<button class="btn-submit-action" onclick="submitSowing(this)" data-i18n="btnSave">บันทึก</button>
 </div>
 </div>
 
 <!-- 3. FORM: ปลูก (Plant) -->
 <div id="pagePlant" style="display: none; flex: 1; flex-direction: column;">
 <div class="sub-header theme-plant">
-<div class="title-group">🌱 ปลูก</div>
+<div class="title-group">🌱 <span data-i18n="menuPlant">ปลูก</span></div>
 <div class="clock live-clock">--:--:--</div>
-<button class="btn-close-banner" onclick="backToMenu()">✕ ปิด</button>
+<button class="btn-close-banner" onclick="backToMenu()" data-i18n="btnClose">✕ ปิด</button>
 </div>
 <div class="form-body">
 <div class="field-group">
-<label class="field-label">ขั้นตอนปลูก</label>
+<label class="field-label" data-i18n="lblPlantStep">ขั้นตอนปลูก</label>
 <select id="plantStepSelect" onchange="onPlantStepChanged()">
-<option value="อนุบาล 1">อนุบาล 1</option>
-<option value="อนุบาล 2">อนุบาล 2</option>
-<option value="ปลูก">ปลูก</option>
+<option value="อนุบาล 1" data-i18n="optNur1">อนุบาล 1</option>
+<option value="อนุบาล 2" data-i18n="optNur2">อนุบาล 2</option>
+<option value="ปลูก" data-i18n="optPlant">ปลูก</option>
 </select>
 </div>
 <div class="field-group">
-<label class="field-label">ย้ายมาจาก</label>
+<label class="field-label" data-i18n="lblMoveFrom">ย้ายมาจาก</label>
 <select id="plantSourceSelect"></select>
 </div>
 <div class="field-group">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-<label class="field-label">ลงแปลง / จำนวน (ต้น)</label>
-<a href="javascript:void(0)" onclick="addPlantBedRow()" style="font-size: 0.8rem; color: #087f43; text-decoration: none;">+ เพิ่มแปลง</a>
+<label class="field-label" data-i18n="lblBedCount">ลงแปลง / จำนวน (ต้น)</label>
+<a href="javascript:void(0)" onclick="addPlantBedRow()" style="font-size: 0.8rem; color: #087f43; text-decoration: none;" data-i18n="btnAddBed">+ เพิ่มแปลง</a>
 </div>
 <div id="plantBedsContainer"></div>
 </div>
 <div class="field-group">
-<label class="field-label">หมายเหตุ</label>
-<textarea id="plantNote" rows="2"></textarea>
+<label class="field-label" data-i18n="lblNote">หมายเหตุ</label>
+<textarea id="plantNote" rows="2" data-i18n-ph="phNote"></textarea>
 </div>
-<button class="btn-submit-action" onclick="submitPlant()">บันทึก</button>
+<button class="btn-submit-action" onclick="submitPlant(this)" data-i18n="btnSave">บันทึก</button>
 </div>
 </div>
 
 <!-- 4. FORM: เติมปุ๋ย (Fertilizer) -->
 <div id="pageFert" style="display: none; flex: 1; flex-direction: column;">
 <div class="sub-header theme-fert">
-<div class="title-group">🧪 เติมปุ๋ย</div>
+<div class="title-group">🧪 <span data-i18n="menuFert">เติมปุ๋ย</span></div>
 <div class="clock live-clock">--:--:--</div>
-<button class="btn-close-banner" onclick="backToMenu()">✕ ปิด</button>
+<button class="btn-close-banner" onclick="backToMenu()" data-i18n="btnClose">✕ ปิด</button>
 </div>
 <div class="form-body">
 <div class="field-group">
-<label class="field-label">ชื่อแปลง</label>
+<label class="field-label" data-i18n="lblBedName">ชื่อแปลง</label>
 <select id="fertBedSelect"></select>
 </div>
 <div class="field-group">
-<label class="field-label">ชนิดปุ๋ย</label>
+<label class="field-label" data-i18n="lblFertType">ชนิดปุ๋ย</label>
 <select id="fertTypeSelect"></select>
 </div>
 <div class="grid-2col">
 <div class="field-group">
-<label class="field-label">ค่าปุ๋ย-ก่อนเติม</label>
+<label class="field-label" data-i18n="lblEcBefore">ค่าปุ๋ย-ก่อนเติม</label>
 <input type="number" step="0.1" id="fertEcBefore">
 </div>
 <div class="field-group">
-<label class="field-label">ระดับน้ำ-ก่อนเติม</label>
+<label class="field-label" data-i18n="lblWaterBefore">ระดับน้ำ-ก่อนเติม</label>
 <input type="number" id="fertWaterBefore">
 </div>
 <div class="field-group">
-<label class="field-label">ปริมาณที่เติม</label>
+<label class="field-label" data-i18n="lblFertAmount">ปริมาณที่เติม</label>
 <input type="number" id="fertAmount">
 </div>
 <div class="field-group">
-<label class="field-label">ค่า pH</label>
+<label class="field-label" data-i18n="lblPh">ค่า pH</label>
 <input type="number" step="0.1" id="fertPh">
 </div>
 <div class="field-group">
-<label class="field-label">ค่าปุ๋ย-หลังเติม</label>
+<label class="field-label" data-i18n="lblEcAfter">ค่าปุ๋ย-หลังเติม</label>
 <input type="number" step="0.1" id="fertEcAfter">
 </div>
 <div class="field-group">
-<label class="field-label">ระดับน้ำ-หลังเติม</label>
+<label class="field-label" data-i18n="lblWaterAfter">ระดับน้ำ-หลังเติม</label>
 <input type="number" id="fertWaterAfter">
 </div>
 </div>
 <div class="field-group">
-<label class="field-label">หมายเหตุ</label>
-<textarea id="fertNote" rows="2"></textarea>
+<label class="field-label" data-i18n="lblNote">หมายเหตุ</label>
+<textarea id="fertNote" rows="2" data-i18n-ph="phNote"></textarea>
 </div>
-<button class="btn-submit-action" onclick="submitFertilizer()">บันทึก</button>
+<button class="btn-submit-action" onclick="submitFertilizer(this)" data-i18n="btnSave">บันทึก</button>
 </div>
 </div>
 
 <!-- 5. FORM: พ่นปุ๋ยและยา (Spray) -->
 <div id="pageSpray" style="display: none; flex: 1; flex-direction: column;">
   <div class="sub-header theme-spray">
-    <div class="title-group">🚿 พ่นปุ๋ย/ยา</div>
+    <div class="title-group">🚿 <span data-i18n="menuSpray">พ่นปุ๋ย/ยา</span></div>
     <div class="clock live-clock">--:--:--</div>
-    <button class="btn-close-banner" onclick="backToMenu()">✕ ปิด</button>
+    <button class="btn-close-banner" onclick="backToMenu()" data-i18n="btnClose">✕ ปิด</button>
   </div>
   <div class="form-body">
     <div class="field-group">
-      <label class="field-label">เลขถัง (ถังที่รอพ่น)</label>
+      <label class="field-label" data-i18n="lblTankNo">เลขถัง (ถังที่รอพ่น)</label>
       <select id="sprayTankSelect" onchange="onSprayTankSelectChange()"></select>
 
       <div id="sprayTankInfo" style="font-size: 0.8rem; background: white; padding: 8px; border-radius: 6px; border: 1px solid #ddd; display: none; margin-top: 6px;">
@@ -577,12 +588,12 @@ animation: spin 0.8s linear infinite;
     </div>
 
     <div class="field-group">
-      <label class="field-label">โรงที่พ่น (เลือกได้หลายโรง)</label>
+      <label class="field-label" data-i18n="lblSprayHouse">โรงที่พ่น (เลือกได้หลายโรง)</label>
       <div class="house-selector-grid" id="sprayHouseGrid"></div>
     </div>
 
     <div class="field-group">
-      <label class="field-label">แปลงที่พ่น (เลือกได้หลายแปลง)</label>
+      <label class="field-label" data-i18n="lblSprayBed">แปลงที่พ่น (เลือกได้หลายแปลง)</label>
       <div class="bed-selector-grid" id="sprayBedGrid">
         <div style="grid-column: span 5; text-align: center; color: #999; font-size: 0.8rem; padding: 4px;">
           กรุณาเลือกโรง (1-5) ด้านบนก่อน
@@ -591,37 +602,35 @@ animation: spin 0.8s linear infinite;
     </div>
 
     <div class="field-group">
-      <label class="field-label">หมายเหตุ</label>
-      <textarea id="sprayNote" rows="2"></textarea>
+      <label class="field-label" data-i18n="lblNote">หมายเหตุ</label>
+      <textarea id="sprayNote" rows="2" data-i18n-ph="phNote"></textarea>
     </div>
-    <button class="btn-submit-action" onclick="submitSpray()">บันทึก</button>
+    <button class="btn-submit-action" onclick="submitSpray(this)" data-i18n="btnSave">บันทึก</button>
   </div>
 </div>
-
-
 
 <!-- 6. FORM: เก็บเกี่ยว -->
 <div id="pageHarvest" style="display: none; flex: 1; flex-direction: column;">
   <div class="sub-header theme-harvest">
-    <div class="title-group">🧺 เก็บเกี่ยว</div>
+    <div class="title-group">🧺 <span data-i18n="menuHarvest">เก็บเกี่ยว</span></div>
     <div class="clock live-clock">--:--:--</div>
-    <button class="btn-close-banner" onclick="backToMenu()">✕ ปิด</button>
+    <button class="btn-close-banner" onclick="backToMenu()" data-i18n="btnClose">✕ ปิด</button>
   </div>
 
   <div class="form-body">
     <div class="field-group">
-      <label class="field-label">รายการรอเก็บเกี่ยว</label>
+      <label class="field-label" data-i18n="lblHarvestList">รายการรอเก็บเกี่ยว</label>
       <div class="harvest-table-wrap">
         <table class="harvest-table">
           <thead>
             <tr>
-              <th>เลือก</th>
-              <th>รหัส</th>
-              <th>ชื่อ<br>แปลง</th>
-              <th>ชนิดผัก</th>
-              <th>อายุผัก</th>
-              <th>น้ำหนัก<br>(กก)</th>
-              <th>หมด<br>แล้ว</th>
+              <th data-i18n="thSelect">เลือก</th>
+              <th data-i18n="thId">รหัส</th>
+              <th data-i18n="thBed">ชื่อ<br>แปลง</th>
+              <th data-i18n="thVeg">ชนิดผัก</th>
+              <th data-i18n="thAge">อายุผัก</th>
+              <th data-i18n="thWeight">น้ำหนัก<br>(กก)</th>
+              <th data-i18n="thDone">หมด<br>แล้ว</th>
             </tr>
           </thead>
           <tbody id="harvestTableBody">
@@ -632,23 +641,21 @@ animation: spin 0.8s linear infinite;
     </div>
 
     <div class="field-group">
-      <label class="field-label">หมายเหตุ</label>
-      <textarea id="harvestNote" rows="3" placeholder="ระบุเพิ่มเติม"></textarea>
+      <label class="field-label" data-i18n="lblNote">หมายเหตุ</label>
+      <textarea id="harvestNote" rows="3" data-i18n-ph="phNote" placeholder="ระบุเพิ่มเติม"></textarea>
     </div>
 
-    <button class="btn-submit-action" onclick="submitHarvest()">บันทึก</button>
+    <button class="btn-submit-action" onclick="submitHarvest(this)" data-i18n="btnSave">บันทึก</button>
   </div>
 </div>
 
-
-
-</div>
-
 <script>
+
+
+
 // =======================================================
 // นำ Web App URL ที่ได้จาก Apps Script มาวางที่นี่
 // =======================================================
-
 const GAS_API_URL = "https://script.google.com/macros/s/AKfycbztM3MTfSU9nCZreyj0SDvk09YsoEsQtbM39hI6S5SVTCuTybvCAE1Eh61O3Us_AOCwHQ/exec";
 
 let currentUser = null;
@@ -656,27 +663,144 @@ let masterData = {};
 let staffList = [];
 let selectedTrays = [];
 let unsprayedTanks = [];
+let allBedsList = []; // เก็บรายการแปลงทั้งหมดจากชีท "แปลง"
+let currentLang = localStorage.getItem('farm_lang') || 'th';
 
-
-
-// 1. Add a simple memory cache at the top of your script
 const appCache = {
   plantings: {}, // stores by step name (e.g., 'อนุบาล 1', 'เก็บเกี่ยว')
-  tanks: null
+  tanks: null,
+  beds: null
 };
 
-// -------------------separator--------------------------//
+const SPRAY_HOUSE_OPTIONS = [
+  '1 all', '2 all', '3 all', '4 all', '5 all',
+  '1', '2', '3', '4', '5'
+];
+
+const I18N = {
+  th: {
+    appTitle: '🌱 เขาเขียวฟาร์มผัก',
+    btnClose: '✕ ปิด',
+    btnSave: 'บันทึก',
+    btnLogin: 'เข้าสู่ระบบ',
+    loginTitle: '🔐 เข้าสู่ระบบ',
+    lblStaffSelect: 'เลือกรหัสพนักงาน',
+    lblStaffId: 'รหัสพนักงาน',
+    lblStaffName: 'ชื่อพนักงาน',
+    menuSow: 'เพาะ',
+    menuPlant: 'ปลูก',
+    menuFert: 'เติมปุ๋ย',
+    menuSpray: 'พ่นปุ๋ย/ยา',
+    menuHarvest: 'เก็บเกี่ยว',
+    lblVegType: 'ชนิดผัก',
+    lblTraySelect: 'เลขถาด (เลือกได้หลายถาด)',
+    lblNote: 'หมายเหตุ',
+    phNote: 'ระบุเพิ่มเติม',
+    lblPlantStep: 'ขั้นตอนปลูก',
+    lblMoveFrom: 'ย้ายมาจาก',
+    lblBedCount: 'ลงแปลง / จำนวน (ต้น)',
+    btnAddBed: '+ เพิ่มแปลง',
+    lblBedName: 'ชื่อแปลง',
+    lblFertType: 'ชนิดปุ๋ย',
+    lblEcBefore: 'ค่าปุ๋ย-ก่อนเติม',
+    lblWaterBefore: 'ระดับน้ำ-ก่อนเติม',
+    lblFertAmount: 'ปริมาณที่เติม',
+    lblPh: 'ค่า pH',
+    lblEcAfter: 'ค่าปุ๋ย-หลังเติม',
+    lblWaterAfter: 'ระดับน้ำ-หลังเติม',
+    lblTankNo: 'เลขถัง (ถังที่รอพ่น)',
+    lblSprayHouse: 'โรงที่พ่น (เลือกได้หลายโรง)',
+    lblSprayBed: 'แปลงที่พ่น (เลือกได้หลายแปลง)',
+    lblHarvestList: 'รายการรอเก็บเกี่ยว',
+    thSelect: 'เลือก',
+    thId: 'รหัส',
+    thBed: 'ชื่อแปลง',
+    thVeg: 'ชนิดผัก',
+    thAge: 'อายุผัก',
+    thWeight: 'น้ำหนัก (กก)',
+    thDone: 'หมดแล้ว',
+    optNur1: 'อนุบาล 1',
+    optNur2: 'อนุบาล 2',
+    optPlant: 'ปลูก'
+  },
+  mm: {
+    appTitle: '🌱 Khao Kheow Farm Pak',
+    btnClose: '✕ ပိတ်မည်',
+    btnSave: 'သိမ်းမည်',
+    btnLogin: 'ဝင်မည်',
+    loginTitle: '🔐 စနစ်သို့ဝင်ရန်',
+    lblStaffSelect: 'ဝန်ထမ်းကုဒ်ရွေးပါ',
+    lblStaffId: 'ဝန်ထမ်းကုဒ်',
+    lblStaffName: 'ဝန်ထမ်းအမည်',
+    menuSow: 'เพาะ မျိုးစေ့ချ',
+    menuPlant: 'ปลูก စိုက်ပျိုး',
+    menuFert: 'เติมปุ๋ย မြေသြဇာထည့်',
+    menuSpray: 'พ่นปุ๋ย/ยา ဆေး/မြေသြဇာဖြန်း',
+    menuHarvest: 'เก็บเกี่ยว ရိတ်သိမ်း',
+    lblVegType: 'ชนิดผัก ဟင်းသီးဟင်းရွက်အမျိုးအစား',
+    lblTraySelect: 'เลขถาด ဗန်းနံပါတ် (ဗန်းများစွာရွေးနိုင်)',
+    lblNote: 'หมายเหตุ မှတ်ချက်',
+    phNote: 'ထပ်မံဖြည့်စွက်ရန်',
+    lblPlantStep: 'ขั้นตอนปลูก စိုက်ပျိုးအဆင့်',
+    lblMoveFrom: 'ย้ายมาจาก ပြောင်းရွှေ့လာသည့်နေရာ',
+    lblBedCount: 'ลงแปลง / จำนวน စိုက်ခင်း / အရေအတွက် (ပင်)',
+    btnAddBed: '+ စိုက်ခင်းထပ်ထည့်ရန်',
+    lblBedName: 'ชื่อแปลง စိုက်ခင်းအမည်',
+    lblFertType: 'ชนิดปุ๋ย မြေသြဇာအမျိုးအစား',
+    lblEcBefore: 'ค่าปุ๋ย-ก่อนเติม EC (မထည့်မီ)',
+    lblWaterBefore: 'ระดับน้ำ-ก่อนเติม ရေအဆင့် (မထည့်မီ)',
+    lblFertAmount: 'ปริมาณที่เติม ထည့်သည့်ပမာဏ',
+   
 
 
-function setLoader(show) {
-document.getElementById('loader').style.visibility = show ? 'visible' : 'hidden';
+ lblPh: 'ค่า pH တန်ဖိုး',
+    lblEcAfter: 'ค่าปุ๋ย-หลังเติม EC(ထည့်ပြီး)',
+    lblWaterAfter: 'ระดับน้ำ-หลังเติม ရေအဆင့် (ထည့်ပြီး)',
+    lblTankNo: 'เลขถัง ပုံးနံပါတ် (ဖြန်းရန်ကျန်)',
+    lblSprayHouse: 'โรงที่พ่น ဖြန်းမည့်ရုံ (ရုံများစွာရွေးနိုင်)',
+    lblSprayBed: 'แปลงที่พ่น ဖြန်းမည့်စိုက်ခင်း (များစွာရွေးနိုင်)',
+    lblHarvestList: 'รายการรอเก็บเกี่ยว ရိတ်သိမ်းရန်စာရင်း',
+    thSelect: 'ရွေး',
+    thId: 'ID',
+    thBed: 'စိုက်ခင်း',
+    thVeg: 'အမျိုးအစား',
+    thAge: 'သက်တမ်း',
+    thWeight: 'အလေးချိန် (ကီလို)',
+    thDone: 'ကုန်ပြီ',
+    optNur1: 'ပျိုးခင်း ၁',
+    optNur2: 'ပျိုးခင်း ၂',
+    optPlant: 'စိုက်ပျိုး'
+  }
+};
+
+function applyLanguage() {
+  const dict = I18N[currentLang] || I18N.th;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.innerText = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (dict[key]) el.placeholder = dict[key];
+  });
+  const btn = document.getElementById('btnLang');
+  if (btn) btn.innerText = currentLang === 'th' ? 'မြန်မာ': 'TH';
 }
 
+function toggleLanguage() {
+  currentLang = currentLang === 'th' ? 'mm' : 'th';
+  localStorage.setItem('farm_lang', currentLang);
+  applyLanguage();
+}
 
-
-// -------------------separator--------------------------//
-
-// ฟังก์ชันยิง API แบบ text/plain ป้องกันปัญหา CORS Failed to fetch 100%
+function setLoader(show, submitBtn = null) {
+  document.getElementById('loader').style.visibility = show ? 'visible' : 'hidden';
+  if (submitBtn) {
+    submitBtn.disabled = show;
+    submitBtn.style.opacity = show ? '0.6' : '';
+    submitBtn.style.pointerEvents = show ? 'none' : '';
+  }
+}
 
 async function apiRequest(action, payload = {}, silent = false) {
   if (!GAS_API_URL || GAS_API_URL.includes("YOUR_APPS_SCRIPT")) {
@@ -692,11 +816,9 @@ async function apiRequest(action, payload = {}, silent = false) {
     const res = await response.json();
     if (res.status === 'success') {
       return res.data;
-    } else {
-      throw new Error(res.message || 'API error');
     }
+    throw new Error(res.message || 'API error');
   } catch (err) {
-    // Only show alert if the user actively clicked a button (silent = false)
     if (!silent) {
       alert('เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheet: ' + err.message);
     }
@@ -704,33 +826,23 @@ async function apiRequest(action, payload = {}, silent = false) {
   }
 }
 
-
-
-
-// -------------------separator--------------------------//
-
-
-// Live Clock Display
 function updateClock() {
-const now = new Date();
-const d = String(now.getDate()).padStart(2, '0');
-const m = String(now.getMonth() + 1).padStart(2, '0');
-const y = now.getFullYear();
-const hh = String(now.getHours()).padStart(2, '0');
-const mm = String(now.getMinutes()).padStart(2, '0');
-const formatted = `${d}/${m}/${y} ${hh}:${mm}`;
-document.querySelectorAll('.live-clock').forEach(el => el.innerText = formatted);
+  const now = new Date();
+  const d = String(now.getDate()).padStart(2, '0');
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const y = now.getFullYear();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const formatted = `${d}/${m}/${y} ${hh}:${mm}`;
+  document.querySelectorAll('.live-clock').forEach(el => {
+    el.innerText = formatted;
+  });
 }
 setInterval(updateClock, 1000);
 updateClock();
 
-
-
-
-
-// -------------------separator--------------------------//
-
 window.onload = async function() {
+  applyLanguage();
   const saved = localStorage.getItem('farm_user');
   if (saved) {
     currentUser = JSON.parse(saved);
@@ -743,69 +855,43 @@ window.onload = async function() {
   }
 };
 
-
-// -------------------separator--------------------------//
-
-
 async function preloadBackgroundData() {
   try {
-    // 1. Always preload 'อนุบาล 1' first so Sowing trays filter out immediately
     appCache.plantings['อนุบาล 1'] = await apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true);
-    initSowingTrays(); // Refresh Sowing grid silently as soon as data arrives
+    initSowingTrays();
 
-    // 2. Load default plant step if different from 'อนุบาล 1'
     const defaultPlantStep = document.getElementById('plantStepSelect')?.value;
     if (defaultPlantStep && defaultPlantStep !== 'อนุบาล 1') {
       appCache.plantings[defaultPlantStep] = await apiRequest('getPendingPlantings', { step: defaultPlantStep }, true);
     }
 
-    // 3. Load unsprayed tanks next
     appCache.tanks = await apiRequest('getUnsprayedTanks', {}, true);
-
-    // 4. Load harvest list last
     appCache.plantings['เก็บเกี่ยว'] = await apiRequest('getPendingPlantings', { step: 'เก็บเกี่ยว' }, true);
   } catch (err) {
     console.warn('Background preload skipped:', err);
   }
 }
 
-
-
-// -------------------separator--------------------------//
-
-
 function showScreen(id) {
-const screens = ['pageSignIn', 'pageMenu', 'pageSowing', 'pagePlant', 'pageFert', 'pageSpray', 'pageHarvest'];
-screens.forEach(s => {
-const el = document.getElementById(s);
-if (s === id) {
-el.style.display = (s === 'pageMenu' || s === 'pageSignIn') ? 'flex' : 'flex';
-} else {
-el.style.display = 'none';
+  const screens = ['pageSignIn', 'pageMenu', 'pageSowing', 'pagePlant', 'pageFert', 'pageSpray', 'pageHarvest'];
+  screens.forEach(s => {
+    const el = document.getElementById(s);
+    if (!el) return;
+    el.style.display = (s === id) ? 'flex' : 'none';
+  });
 }
-});
-}
-
-
-
-// -------------------separator--------------------------//
-
 
 function backToMenu() {
-showScreen('pageMenu');
+  showScreen('pageMenu');
 }
-
-// -------------------separator--------------------------//
 
 function handleLogout() {
-if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
-localStorage.removeItem('farm_user');
-currentUser = null;
-loadStaff();
+  if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
+    localStorage.removeItem('farm_user');
+    currentUser = null;
+    loadStaff();
+  }
 }
-}
-
-// -------------------separator--------------------------//
 
 async function loadStaff() {
   setLoader(true);
@@ -813,26 +899,23 @@ async function loadStaff() {
     staffList = await apiRequest('getStaffList');
     const sel = document.getElementById('selStaff');
     sel.innerHTML = '<option value="">-- กรุณาเลือก --</option>';
-    staffList.forEach(s => sel.innerHTML += `<option value="${s.id}">${s.name} (${s.id})</option>`);
+    staffList.forEach(s => {
+      sel.innerHTML += `<option value="${s.id}">${s.name} (${s.id})</option>`;
+    });
     showScreen('pageSignIn');
   } finally {
     setLoader(false);
   }
 }
 
-// -------------------separator--------------------------//
-
 function onSelectStaffChange() {
-const id = document.getElementById('selStaff').value;
-const found = staffList.find(s => s.id === id);
-if (found) {
-document.getElementById('txtStaffId').value = found.id;
-document.getElementById('txtStaffName').value = found.name;
+  const id = document.getElementById('selStaff').value;
+  const found = staffList.find(s => s.id === id);
+  if (found) {
+    document.getElementById('txtStaffId').value = found.id;
+    document.getElementById('txtStaffName').value = found.name;
+  }
 }
-}
-
-
-// -------------------separator--------------------------//
 
 async function signIn() {
   const id = document.getElementById('txtStaffId').value.trim();
@@ -849,31 +932,36 @@ async function signIn() {
   preloadBackgroundData();
 }
 
-// -------------------separator--------------------------//
-
-
 async function loadInitialData() {
   setLoader(true);
   try {
     masterData = await apiRequest('getInitialData');
 
-    // Dropdown ชนิดผัก
     const vegSel = document.getElementById('sowVegSelect');
     vegSel.innerHTML = '';
-    masterData.vegetables.forEach(v => vegSel.innerHTML += `<option value="${v}">${v}</option>`);
+    (masterData.vegetables || []).forEach(v => {
+      vegSel.innerHTML += `<option value="${v}">${v}</option>`;
+    });
 
-    // Dropdown ปุ๋ย
     const fertSel = document.getElementById('fertTypeSelect');
     fertSel.innerHTML = '';
-    masterData.fertilizers.forEach(f => fertSel.innerHTML += `<option value="${f}">${f}</option>`);
+    (masterData.fertilizers || []).forEach(f => {
+      fertSel.innerHTML += `<option value="${f}">${f}</option>`;
+    });
 
-    // Dropdown แปลงเติมปุ๋ย
     const fertBedSel = document.getElementById('fertBedSelect');
     fertBedSel.innerHTML = '';
-    const allBeds = [...new Set([...masterData.nur1Beds, ...masterData.nur2Beds, ...masterData.plantBeds])];
-    allBeds.forEach(b => fertBedSel.innerHTML += `<option value="${b}">${b}</option>`);
+    const allBeds = [
+      ...new Set([
+        ...(masterData.nur1Beds || []),
+        ...(masterData.nur2Beds || []),
+        ...(masterData.plantBeds || [])
+      ])
+    ];
+    allBeds.forEach(b => {
+      fertBedSel.innerHTML += `<option value="${b}">${b}</option>`;
+    });
 
-    // Render empty grid immediately, then populate numbers as soon as 'อนุบาล 1' arrives
     initSowingTrays();
     appCache.plantings['อนุบาล 1'] = await apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true);
     initSowingTrays();
@@ -881,9 +969,6 @@ async function loadInitialData() {
     setLoader(false);
   }
 }
-
-// -------------------separator--------------------------//
-
 
 function initSowingTrays() {
   const grid = document.getElementById('sowTrayGrid');
@@ -896,7 +981,6 @@ function initSowingTrays() {
     ? masterData.trays
     : Array.from({ length: 30 }, (_, i) => String(i + 1));
 
-  // Wait until 'อนุบาล 1' data has been fetched at least once before showing numbers
   if (!Array.isArray(appCache.plantings['อนุบาล 1'])) {
     const skeletonFragment = document.createDocumentFragment();
     allTrays.forEach(() => {
@@ -904,19 +988,17 @@ function initSowingTrays() {
       slot.className = 'tray-btn';
       slot.style.opacity = '0.35';
       slot.style.pointerEvents = 'none';
-      slot.innerText = ''; // Empty until tray list is confirmed
+      slot.innerText = '';
       skeletonFragment.appendChild(slot);
     });
     grid.appendChild(skeletonFragment);
     return;
   }
 
-  // Build a Set of occupied tray numbers from 'อนุบาล 1' (startCol = 0)
   const occupiedTrays = new Set(
     appCache.plantings['อนุบาล 1'].map(item => String(item.trayOrBed).trim())
   );
 
-  // Keep only trays NOT present in 'อนุบาล 1'
   const availableTrays = allTrays.filter(t => !occupiedTrays.has(String(t).trim()));
 
   if (availableTrays.length === 0) {
@@ -929,7 +1011,7 @@ function initSowingTrays() {
     const btn = document.createElement('div');
     btn.className = 'tray-btn';
     btn.innerText = t;
-    btn.onclick = function () {
+    btn.onclick = function() {
       if (btn.classList.contains('active')) {
         btn.classList.remove('active');
         selectedTrays = selectedTrays.filter(x => x !== t);
@@ -942,18 +1024,15 @@ function initSowingTrays() {
   });
   grid.appendChild(fragment);
 }
-// -------------------separator--------------------------//
 
 async function openForm(formId) {
   showScreen(formId);
 
   if (formId === 'pageSowing') {
-    initSowingTrays(); // Instant render from current cache
-    // Quietly sync latest 'อนุบาล 1' state in background
+    initSowingTrays();
     apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true)
       .then(freshItems => {
         appCache.plantings['อนุบาล 1'] = freshItems;
-        // Only re-render if the user hasn't started tapping trays yet
         if (selectedTrays.length === 0) {
           initSowingTrays();
         }
@@ -966,16 +1045,14 @@ async function openForm(formId) {
   if (formId === 'pageHarvest') loadHarvestList();
 }
 
-// -------------------separator--------------------------//
-
 // --- 1. เพาะ ---
-
-async function submitSowing() {
+async function submitSowing(btn) {
+  if (btn?.disabled) return;
   if (selectedTrays.length === 0) {
     alert('กรุณาเลือกเลขถาดเพาะ');
     return;
   }
-  setLoader(true);
+  setLoader(true, btn);
   try {
     const veg = document.getElementById('sowVegSelect').value;
     const traysToSave = [...selectedTrays];
@@ -987,7 +1064,6 @@ async function submitSowing() {
       note: document.getElementById('sowNote').value
     });
 
-    // Optimistically add newly sown trays to 'อนุบาล 1' cache immediately
     if (!appCache.plantings['อนุบาล 1']) {
       appCache.plantings['อนุบาล 1'] = [];
     }
@@ -1000,24 +1076,20 @@ async function submitSowing() {
       });
     });
 
-    // Clear note & re-render grid immediately (occupied trays vanish instantly)
     document.getElementById('sowNote').value = '';
     initSowingTrays();
 
     alert(`บันทึกเพาะเมล็ดสำเร็จ (${res.count} ถาด)`);
 
-    // Quietly fetch real refIds from server in the background for the Plant page
     apiRequest('getPendingPlantings', { step: 'อนุบาล 1' }, true)
       .then(fresh => { appCache.plantings['อนุบาล 1'] = fresh; })
       .catch(() => {});
   } finally {
-    setLoader(false);
+    setLoader(false, btn);
   }
 }
 
-// -------------------separator--------------------------//
-
-// --- 2. ปลูก / แยกแปลง (Instant Load) ---
+// --- 2. ปลูก / แยกแปลง ---
 async function onPlantStepChanged() {
   const step = document.getElementById('plantStepSelect').value;
   const sel = document.getElementById('plantSourceSelect');
@@ -1025,17 +1097,15 @@ async function onPlantStepChanged() {
   document.getElementById('plantBedsContainer').innerHTML = '';
   addPlantBedRow();
 
-  // If we have cached data, render immediately without full-screen loader!
   if (appCache.plantings[step]) {
     renderPlantDropdown(sel, appCache.plantings[step]);
   } else {
     sel.innerHTML = '<option value="">⏳ กำลังโหลดรายการ...</option>';
   }
 
-  // Fetch fresh data quietly in the background
   try {
     const items = await apiRequest('getPendingPlantings', { step: step }, true);
-    appCache.plantings[step] = items; // Update cache
+    appCache.plantings[step] = items;
     if (document.getElementById('plantStepSelect').value === step) {
       renderPlantDropdown(sel, items);
     }
@@ -1044,36 +1114,20 @@ async function onPlantStepChanged() {
   }
 }
 
-
-// -------------------separator--------------------------//
-
 function renderPlantDropdown(sel, items) {
   const currentVal = sel.value;
   sel.innerHTML = '<option value="">-- เลือกรายการ --</option>';
-  items.forEach(it => {
-    sel.innerHTML += `<option value="${it.refId}"> ${it.trayOrBed} | ${it.veg}  (id ${it.refId} อายุ ${it.age} วัน)</option>`;
+  (items || []).forEach(it => {
+    sel.innerHTML += `<option value="${it.refId}"> ${it.trayOrBed} | ${it.veg} (id ${it.refId} อายุ ${it.age} วัน)</option>`;
   });
   if (currentVal) sel.value = currentVal;
 }
-
-// -------------------separator--------------------------//
-
-function renderHarvestDropdown(sel, items) {
-  const currentVal = sel.value;
-  sel.innerHTML = '<option value="">-- เลือกรายการ --</option>';
-  items.forEach(it => {
-    sel.innerHTML += `<option value="${it.refId}"> ${it.trayOrBed} | ${it.veg}  (no. ${it.refId} age ${it.age} days)</option>`;
-  });
-  if (currentVal) sel.value = currentVal;
-}
-
-// -------------------separator--------------------------//
 
 function addPlantBedRow() {
   const step = document.getElementById('plantStepSelect').value;
-  let bedOptions = masterData.plantBeds;
-  if (step === 'อนุบาล 1') bedOptions = masterData.nur1Beds;
-  else if (step === 'อนุบาล 2') bedOptions = masterData.nur2Beds;
+  let bedOptions = masterData.plantBeds || [];
+  if (step === 'อนุบาล 1') bedOptions = masterData.nur1Beds || [];
+  else if (step === 'อนุบาล 2') bedOptions = masterData.nur2Beds || [];
 
   const container = document.getElementById('plantBedsContainer');
   const div = document.createElement('div');
@@ -1087,9 +1141,8 @@ function addPlantBedRow() {
   container.appendChild(div);
 }
 
-// -------------------separator--------------------------//
-
-async function submitPlant() {
+async function submitPlant(btn) {
+  if (btn?.disabled) return;
   const refId = document.getElementById('plantSourceSelect').value;
   if (!refId) {
     alert('กรุณาเลือกรายการ');
@@ -1108,7 +1161,7 @@ async function submitPlant() {
     return;
   }
 
-  setLoader(true);
+  setLoader(true, btn);
   try {
     const step = document.getElementById('plantStepSelect').value;
     const res = await apiRequest('savePlantStep', {
@@ -1119,37 +1172,32 @@ async function submitPlant() {
       note: document.getElementById('plantNote').value
     });
 
-    // 1. Remove the planted item from cache immediately so the dropdown updates without waiting
     if (appCache.plantings[step]) {
       appCache.plantings[step] = appCache.plantings[step].filter(
         it => String(it.refId) !== String(refId)
       );
     }
 
-    // 2. Clear note & reset bed rows + dropdown on the same page
     document.getElementById('plantNote').value = '';
     onPlantStepChanged();
 
     alert(`บันทึกเรียบร้อย (${res.count} แถว)`);
   } finally {
-    setLoader(false);
+    setLoader(false, btn);
   }
 }
 
-
-// -------------------separator--------------------------//
-
 // --- 3. เติมปุ๋ย ---
-async function submitFertilizer() {
-  setLoader(true);
+async function submitFertilizer(btn) {
+  if (btn?.disabled) return;
+  setLoader(true, btn);
   try {
     await apiRequest('saveFertilizer', {
       user: currentUser.name,
       bedName: document.getElementById('fertBedSelect').value,
       fertilizer: document.getElementById('fertTypeSelect').value,
       ecBefore: document.getElementById('fertEcBefore').value,
-      // Note: Check if your addAmount input has its own ID (e.g., 'fertAddAmount') instead of 'fertEcBefore'
-      addAmount: document.getElementById('fertAmount').value, 
+      addAmount: document.getElementById('fertAmount').value,
       waterBefore: document.getElementById('fertWaterBefore').value,
       ecAfter: document.getElementById('fertEcAfter').value,
       waterAfter: document.getElementById('fertWaterAfter').value,
@@ -1157,38 +1205,24 @@ async function submitFertilizer() {
       note: document.getElementById('fertNote').value
     });
 
-    // Clear the numeric & note fields so the worker can log the next bed right away
     document.getElementById('fertEcBefore').value = '';
     document.getElementById('fertWaterBefore').value = '';
     document.getElementById('fertEcAfter').value = '';
-	document.getElementById('fertAmount').value = '';
+    document.getElementById('fertAmount').value = '';
     document.getElementById('fertWaterAfter').value = '';
     document.getElementById('fertPh').value = '';
     document.getElementById('fertNote').value = '';
-    // (If you have a separate addAmount input ID, clear it here too)
 
     alert('บันทึกการเติมปุ๋ยเรียบร้อย');
   } finally {
-    setLoader(false);
+    setLoader(false, btn);
   }
 }
 
-
-// -------------------separator--------------------------//
-
-// --- 4. พ่นปุ๋ย/ยา (Instant Load + Multi-select House & Bed) ---
-let allBedsList = []; // เก็บรายการแปลงทั้งหมดจากชีท "แปลง"
-
-const SPRAY_HOUSE_OPTIONS = [
-  '1 all', '2 all', '3 all', '4 all', '5 all',
-  '1', '2', '3', '4', '5'
-];
-
-// สร้างปุ่มเลือกโรง 10 ปุ่ม (จัดเรียง 5 คอลัมน์ตาม CSS)
+// --- 4. พ่นปุ๋ย/ยา ---
 function initSprayHouseGrid() {
   const grid = document.getElementById('sprayHouseGrid');
   if (!grid) return;
-
   grid.innerHTML = SPRAY_HOUSE_OPTIONS.map(label => `
     <div class="house-btn" data-val="${label}" onclick="toggleSprayHouse(this)">
       ${label}
@@ -1196,15 +1230,13 @@ function initSprayHouseGrid() {
   `).join('');
 }
 
-// เมื่อกดเลือก/ยกเลิกโรงที่พ่น
 function toggleSprayHouse(btn) {
-  const val = btn.dataset.val; // เช่น '1 all' หรือ '1'
-  const houseNum = val.charAt(0); // '1' - '5'
+  const val = btn.dataset.val;
+  const houseNum = val.charAt(0);
   const isAllBtn = val.includes('all');
 
   btn.classList.toggle('active');
 
-  // ป้องกันการเลือกซ้ำซ้อนในโรงเดียวกัน (เช่น ถ้าเลือก '1 all' ให้เอา '1' ออก และกลับกัน)
   if (btn.classList.contains('active')) {
     const oppositeVal = isAllBtn ? houseNum : `${houseNum} all`;
     const oppositeBtn = document.querySelector(`#sprayHouseGrid .house-btn[data-val="${oppositeVal}"]`);
@@ -1214,17 +1246,14 @@ function toggleSprayHouse(btn) {
   renderSprayBedGrid();
 }
 
-// อัปเดตกริด "แปลงที่พ่น" เฉพาะโรงที่ถูกเลือกแบบไม่มีคำว่า all ('1', '2', '3', '4', '5')
 function renderSprayBedGrid() {
   const bedGrid = document.getElementById('sprayBedGrid');
   if (!bedGrid) return;
 
-  // เก็บค่าแปลงที่เคยติ๊กเลือกไว้ก่อนหน้า เพื่อไม่ให้หายตอนกดเพิ่มโรงอื่น
   const previouslySelectedBeds = new Set(
     Array.from(bedGrid.querySelectorAll('.bed-btn.active')).map(el => el.dataset.val)
   );
 
-  // หาเลขโรงที่ถูกเลือกแบบไม่มี "all"
   const activeSingleHouses = Array.from(
     document.querySelectorAll('#sprayHouseGrid .house-btn.active')
   )
@@ -1239,7 +1268,6 @@ function renderSprayBedGrid() {
     return;
   }
 
-  // กรองแปลงที่อยู่ในโรงที่เลือก
   const filteredBeds = allBedsList.filter(item =>
     activeSingleHouses.includes(String(item.house))
   );
@@ -1266,7 +1294,6 @@ async function loadSprayTanks() {
   const sel = document.getElementById('sprayTankSelect');
   document.getElementById('sprayTankInfo').style.display = 'none';
 
-  // สร้างกริดโรงและรีเซ็ตกริดแปลงทุกครั้งที่เปิดหน้านี้
   initSprayHouseGrid();
   renderSprayBedGrid();
 
@@ -1277,7 +1304,6 @@ async function loadSprayTanks() {
     sel.innerHTML = '<option value="">⏳ กำลังโหลดข้อมูลถัง...</option>';
   }
 
-  // โหลดรายการแปลงจากชีท "แปลง" มาเก็บไว้ในแคช
   if (appCache.beds) {
     allBedsList = appCache.beds;
     renderSprayBedGrid();
@@ -1304,7 +1330,7 @@ async function loadSprayTanks() {
 function renderSprayDropdown(sel, tanks) {
   const currentVal = sel.value;
   sel.innerHTML = '<option value="">-- เลือกถังที่รอพ่น --</option>';
-  tanks.forEach(t => {
+  (tanks || []).forEach(t => {
     sel.innerHTML += `<option value="${t.rowIndex}" data-ref-id="${t.refId}">ถัง ${t.tankNo}: ${t.formula}</option>`;
   });
   if (currentVal) sel.value = currentVal;
@@ -1324,7 +1350,8 @@ function onSprayTankSelectChange() {
   }
 }
 
-async function submitSpray() {
+async function submitSpray(btn) {
+  if (btn?.disabled) return;
   const sel = document.getElementById('sprayTankSelect');
   const idx = sel.value;
   if (!idx) {
@@ -1335,22 +1362,19 @@ async function submitSpray() {
   const selectedOption = sel.options[sel.selectedIndex];
   const refId = selectedOption ? selectedOption.dataset.refId : '';
 
-  // ดึงค่าโรงที่เลือกทั้งหมด (เช่น "1 all, 2")
   const selectedHouses = Array.from(
     document.querySelectorAll('#sprayHouseGrid .house-btn.active')
-  ).map(btn => btn.dataset.val);
+  ).map(el => el.dataset.val);
 
-  // ดึงค่าแปลงที่เลือกทั้งหมด (เช่น "2-1, 2-4")
   const selectedBeds = Array.from(
     document.querySelectorAll('#sprayBedGrid .bed-btn.active')
-  ).map(btn => btn.dataset.val);
+  ).map(el => el.dataset.val);
 
   if (selectedHouses.length === 0) {
     alert('กรุณาเลือกโรงที่พ่นอย่างน้อย 1 โรง');
     return;
   }
 
-  // ถ้ามีการเลือกโรงแบบเจาะจง (1-5 ที่ไม่ใช่ all) บังคับให้เลือกแปลงด้วย
   const hasSingleHouse = selectedHouses.some(h => ['1', '2', '3', '4', '5'].includes(h));
   if (hasSingleHouse && selectedBeds.length === 0) {
     alert('กรุณาเลือกแปลงที่พ่นสำหรับโรงที่ระบุ');
@@ -1359,7 +1383,7 @@ async function submitSpray() {
 
   const note = document.getElementById('sprayNote').value;
 
-  setLoader(true);
+  setLoader(true, btn);
   try {
     await apiRequest('updateSprayRecord', {
       user: currentUser.name,
@@ -1370,27 +1394,24 @@ async function submitSpray() {
       note: note
     });
 
-    // ลบถังที่พ่นแล้วออกจากแคชทันที
     if (appCache.tanks) {
       appCache.tanks = appCache.tanks.filter(t => String(t.rowIndex) !== String(idx));
     }
 
-    // รีเซ็ตฟอร์มทั้งหมด
     document.getElementById('sprayNote').value = '';
+    sel.value = '';
+    document.getElementById('sprayTankInfo').style.display = 'none';
     initSprayHouseGrid();
     renderSprayBedGrid();
     loadSprayTanks();
 
     alert('บันทึกการพ่นเรียบร้อย');
   } finally {
-    setLoader(false);
+    setLoader(false, btn);
   }
 }
 
-
-// -------------------separator--------------------------//
-
-// --- 5. เก็บเกี่ยว (Table Multi-Select) ---
+// --- 5. เก็บเกี่ยว ---
 async function loadHarvestList() {
   const tbody = document.getElementById('harvestTableBody');
 
@@ -1416,7 +1437,7 @@ function renderHarvestTable(items) {
     return;
   }
 
-  tbody.innerHTML = items.map((item, idx) => `
+  tbody.innerHTML = items.map(item => `
     <tr class="row-unselected"
         data-ref-id="${item.refId}"
         data-bed="${item.trayOrBed || ''}"
@@ -1457,7 +1478,8 @@ function toggleHarvestRow(checkbox) {
   }
 }
 
-async function submitHarvest() {
+async function submitHarvest(btn) {
+  if (btn?.disabled) return;
   const rows = document.querySelectorAll('#harvestTableBody tr[data-ref-id]');
   const selectedItems = [];
 
@@ -1493,7 +1515,7 @@ async function submitHarvest() {
 
   const note = document.getElementById('harvestNote').value;
 
-  setLoader(true);
+  setLoader(true, btn);
   try {
     await apiRequest('saveHarvest', {
       user: currentUser.name,
@@ -1501,7 +1523,6 @@ async function submitHarvest() {
       items: selectedItems
     });
 
-    // Remove ONLY items marked "หมดแล้ว" from local cache immediately
     const finishedIds = new Set(
       selectedItems.filter(it => it.isFinished).map(it => String(it.refId))
     );
@@ -1516,10 +1537,14 @@ async function submitHarvest() {
 
     alert('บันทึกการเก็บเกี่ยวเรียบร้อย');
   } finally {
-    setLoader(false);
+    setLoader(false, btn);
   }
 }
+
+
+
 
 </script>
 </body>
 </html>
+
